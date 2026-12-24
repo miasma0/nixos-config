@@ -17,6 +17,7 @@ in
   imports = [ 
     inputs.noctalia.homeModules.default
     inputs.luciole.homeModules.default
+    ./rebuild.nix 
   ];
 
   home.stateVersion = "26.11";

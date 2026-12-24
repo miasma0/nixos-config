@@ -123,15 +123,14 @@
     },
     "private": {
       "locked": {
-        "lastModified": 1798096573,
-        "narHash": "sha256-1sEbwE6ORcKOXSvZt3199NF9wrLXA9vD1Ar4Lx1gFdE=",
-        "path": "/etc/private",
+        "path": "./private",
         "type": "path"
       },
       "original": {
-        "path": "/etc/private",
+        "path": "./private",
         "type": "path"
-      }
+      },
+      "parent": []
     },
     "root": {
       "inputs": {
