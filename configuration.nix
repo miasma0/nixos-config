@@ -5,11 +5,9 @@ let
 in
 {
 
-
   # -- Boot and encryption --
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.initrd.luks.devices."luks-de03c81d-e26f-42f1-8cb3-74a308049a99".device = "/dev/disk/by-uuid/de03c81d-e26f-42f1-8cb3-74a308049a99";
 
 
   # -- Storage --
