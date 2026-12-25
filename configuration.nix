@@ -25,7 +25,6 @@ in
       enable = true;
     };
   };
-{
   # -- Settings --
   services.mullvad-vpn = {
     enable = true;
@@ -52,7 +51,6 @@ in
       mullvad relay set multihop on
     '';
   };
-}
 
 
   # Bluetooth
