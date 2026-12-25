@@ -18,19 +18,15 @@ in
   networking.hostName = identity.hostname; 
   networking.networkmanager.enable = true;
 
-  # Mullvad
+  # -- VPN (mullvad) --
   services = {
     resolved.enable = true;
     mullvad-vpn = {
       enable = true;
     };
   };
-  { config, pkgs, ... }:   # already at the top of your file; `config` must be listed
-
 {
-  # ... your other settings ...
-
-  # --- VPN ---
+  # -- Settings --
   services.mullvad-vpn = {
     enable = true;
     gui.enable = true;
@@ -57,6 +53,8 @@ in
     '';
   };
 }
+
+
   # Bluetooth
   hardware.bluetooth = {
     enable = true;
