@@ -26,10 +26,6 @@ in
     };
   };
   # -- Settings --
-  services.mullvad-vpn = {
-    enable = true;
-    gui.enable = true;
-  };
   systemd.services.mullvad-settings = {
     description = "Apply declared Mullvad settings";
     wantedBy = [ "multi-user.target" ];
