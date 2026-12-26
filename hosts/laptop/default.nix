@@ -43,48 +43,48 @@
   systemd.sleep.settings.Sleep.HibernateDelaySec = "3h";
   
   # -- Noctalia's suspend also goes to hibernate after 3h --
-  home-manager.sharedModules = [{
-    xdg.configFile."noctalia/session.toml".text = ''
-      [[shell.session.actions]]
-      action = "lock"
+  home-manager.sharedModules = [
+    {
+      xdg.configFile."noctalia/session.toml".text = ''
+        [[shell.session.actions]]
+        action = "lock"
 
-      [[shell.session.actions]]
-      action = "logout"
+        [[shell.session.actions]]
+        action = "logout"
 
-      [[shell.session.actions]]
-      action = "lock_and_suspend"
-      command = "systemctl suspend-then-hibernate"
+        [[shell.session.actions]]
+        action = "lock_and_suspend"
+        command = "systemctl suspend-then-hibernate"
 
-      [[shell.session.actions]]
-      action = "reboot"
+        [[shell.session.actions]]
+        action = "reboot"
 
-      [[shell.session.actions]]
-      action = "shutdown"
-      destructive = true
-    '';
+        [[shell.session.actions]]
+        action = "shutdown"
+        destructive = true
+      '';
 
-    # -- Idle to suspend -- 
-    xdg.configFile."noctalia/idle.toml".text = ''
+      xdg.configFile."noctalia/idle.toml".text = ''
         [idle.behavior.suspend]
         enabled = true
-        timeout = 900   # 15 min idle, arbitrary
+        timeout = 900
         action = "command"
         command = "systemctl suspend-then-hibernate"
-      '';
-  }];
-
-  # -- Screenshots --
-    home-manager.sharedModules = [
-    {
-      # ... your existing xdg.configFile."noctalia/session.toml" block ...
+      '';    
     }
-    ({ lib, ... }: {
-      wayland.windowManager.sway.config.keybindings = lib.mkOptionDefault {
-        "Print" = "exec noctalia msg screenshot-region";
-      };
-    })
+
+    # Second entry: Print Screen key
+    (
+      { lib, ... }: {
+        wayland.windowManager.sway.config.keybindings = lib.mkOptionDefault {
+          "Print" = "exec noctalia msg screenshot-region";
+        };
+      }
+    )
+
   ];
 
+ 
   # Most users should NEVER change this value after the initial install, for any reason,
   # even if you've upgraded your system to a new NixOS release.
   #
