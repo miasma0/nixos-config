@@ -9,7 +9,7 @@
   # -- Boot --
   boot.initrd.luks.devices."luks-93a9f498-6ab0-45cf-b20e-cd192a3f0f7d".device = "/dev/disk/by-uuid/93a9f498-6ab0-45cf-b20e-cd192a3f0f7d";
 
-  # -- Battery management --
+  # -- Power management --
   services.power-profiles-daemon.enable = false;
   services.tlp = {
     enable = true;
@@ -37,5 +37,32 @@
     };
   };
   services.upower.enable = true;
-  #services.powertop.enable = true;
+  services.powertop.enable = true;
+
+  # -- Closing lid suspends, then hibernates after 3h --
+  services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+  systemd.sleep.settings.Sleep.HibernateDelaySec = "3h";
+  
+  # -- Noctalia's suspend also goes to hibernate after 3h --
+  home-manager.sharedModules = [{
+    xdg.configFile."noctalia/session.toml".text = ''
+      [[shell.session.actions]]
+      action = "lock"
+
+      [[shell.session.actions]]
+      action = "logout"
+
+      [[shell.session.actions]]
+      action = "lock_and_suspend"
+      command = "systemctl suspend-then-hibernate"
+
+      [[shell.session.actions]]
+      action = "reboot"
+
+      [[shell.session.actions]]
+      action = "shutdown"
+      destructive = true
+    '';
+  }];
+
 }
