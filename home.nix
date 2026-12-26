@@ -117,8 +117,10 @@ in
 	config = ''require("zk").setup({ picker = "telescope" })'';
       }
     ];
+    extraPackages = [ pkgs.wl-clipboard ];
     initLua = ''
       vim.opt.termguicolors = true
+      vim.keymap.set("v", "<C-c>", '"+y', { desc = "Copy to system clipboard" })
 
       local function apply_theme()
         local theme = vim.fn.stdpath("cache") .. "/noctalia.lua"

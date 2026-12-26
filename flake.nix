@@ -22,8 +22,10 @@
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
+    # Battery management
+    nixos-hardware.url = "github:NixOS/nixos-hardware";
   };
+
 
   outputs = inputs@{ nixpkgs, home-manager, noctalia, luciole, private, ... }: 
     let

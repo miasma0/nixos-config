@@ -14,6 +14,10 @@ in
   services.gvfs.enable = true;
 
 
+  # -- Firmware -- 
+  services.fwupd.enable = true;
+
+
   # -- Networking (VPN, Syncthing) --
   networking.hostName = identity.hostname; 
   networking.networkmanager.enable = true;
