@@ -37,7 +37,6 @@
     };
   };
   services.upower.enable = true;
-  services.powertop.enable = true;
 
   # -- Closing lid suspends, then hibernates after 3h --
   services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
