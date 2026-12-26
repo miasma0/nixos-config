@@ -7,8 +7,9 @@ in
 
   # -- Boot and encryption --
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 10;
+  boot.loader.systemd-boot.editor = false;
   boot.loader.efi.canTouchEfiVariables = true;
-
 
   # -- Storage --
   services.gvfs.enable = true;
@@ -153,15 +154,4 @@ in
     bubblewrap
   ];
 
-
-  # Bubblewrap would go here but maybe better to do taht later
-
-  # Most users should NEVER change this value after the initial install, for any reason,
-  # even if you've upgraded your system to a new NixOS release.
-  #
-  # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
-  # and migrated your data accordingly.
-  #
-  # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.11"; 
 }

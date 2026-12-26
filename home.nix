@@ -36,21 +36,43 @@ in
   # -- Noctalia --
   programs.noctalia = {
     enable = true;
+    settings.idle.behavior.lock = {
+      enabled = true;
+      action = "lock";
+      timeout = 120;
+    };
     settings.theme = {
       mode = "dark";
       source = "wallpaper";
       templates = {
         enable_builtin_templates = true;
 	builtin_ids = [ "kitty" "sway" "btop" "qt" ];
-	enable_community_templates = true;
+	enable_community_templates = false;
 	community_ids = [ "pywalfox" "libreoffice" ];
 	user.nvim = {
           input_path = "${configHome}/noctalia/nvim-template.lua";
           output_path = "${config.xdg.cacheHome}/nvim/noctalia.lua";
           post_hook = "pkill -SIGUSR1 nvim";
         };
+        user.pywalfox = {
+          input_path = "${./templates/pywalfox.json}";
+          output_path = "${config.xdg.cacheHome}/wal/colors.json";
+          post_action = "firefox-theme";
+        };
+        user.libreoffice = {
+          input_path = "${configHome}/noctalia/libreoffice/Theme_Colors.xcu";
+          output_path = "${config.xdg.stateHome}/noctalia/libreoffice-theme-staging/Theme_Colors.xcu";
+          post_hook = "PATH=${lib.makeBinPath [ pkgs.python3 pkgs.zip pkgs.procps ]}:$PATH bash ${configHome}/noctalia/libreoffice/apply.sh";
+        };
       };
     };
+  };
+  
+  
+  # -- Libreoffice -- 
+  xdg.configFile."noctalia/libreoffice" = {   # NEW
+    source = ./templates/libreoffice;
+    recursive = true;
   };
 
 
@@ -87,7 +109,9 @@ in
       background_opacity = "0.70";
       window_padding_width = 10;
     };
-    extraConfig = "include themes/noctalia.conf";
+    extraConfig = ''
+      include ${configHome}/sway/noctalia
+    '';
   };
   xdg.configFile."kitty/kitty.conf".force = true;
   xdg.configFile."qt5ct/qt5ct.conf".force = true;
@@ -240,7 +264,7 @@ in
 
   # -- Quick tempfiles location --
   systemd.user.tmpfiles.rules = [
-    "d %/documents/chronicon/inbox 0700 - - -"
+    "d %h/documents/chronicon/inbox 0700 - - -"
   ];
 
 
@@ -294,11 +318,6 @@ in
         "--locked XF86MonBrightnessUp" = "exec ${ipc} brightness-up";
         "--locked XF86MonBrightnessDown" = "exec ${ipc} brightness-down";
 
-	# Screenshots
-        "Alt" = "exec ${ipc} screenshot-region";
-        #"${mod}+char " = "exec ${ipc} screenshot-fullscreen";
-        #"${mod}+Print" = "exec ${ipc} screenshot-annotate";
-
 	# File manager
 	"${mod}+i" = "exec luciole";
       };
@@ -309,5 +328,6 @@ in
       include ${configHome}/.config/sway/noctalia
     '';
   };  
+
 }
 

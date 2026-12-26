@@ -6,6 +6,7 @@
       name = identity.git.name;
       email = identity.git.email;
     };
+    credential.helper = "cache --timeout=900";
   };
 
   home.packages = [
@@ -34,10 +35,14 @@
         }
 
         if [[ -n $(git status --porcelain) ]]; then
-          git add --all
+          git add --all        # flakes only see tracked files
           git status --short
+          if ! nixos-rebuild build --flake . --override-input private path:/etc/private; then
+            git reset --quiet  # unstage; your edits are kept
+            exit 1
+          fi
           read -rp "Commit message (empty cancels): " message
-          [[ -n $message ]] || exit 1
+          [[ -n $message ]] || { git reset --quiet; exit 1; }
           git commit -m "$message"
         fi
 
