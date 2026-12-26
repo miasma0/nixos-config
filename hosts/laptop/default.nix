@@ -37,5 +37,5 @@
     };
   };
   services.upower.enable = true;
-  services.powertop.enable = true;
+  #services.powertop.enable = true;
 }
