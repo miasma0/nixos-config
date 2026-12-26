@@ -2,11 +2,13 @@
 {
   programs.git = {
     enable = true;
-    settings.user = {
-      name = identity.git.name;
-      email = identity.git.email;
+    settings = {
+      credential.helper = "cache --timeout=900";
+      user = {
+        name = identity.git.name;
+        email = identity.git.email;
+      };
     };
-    credential.helper = "cache --timeout=900";
   };
 
   home.packages = [
