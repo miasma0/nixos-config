@@ -30,6 +30,7 @@ in
       enable = true;
     };
   };
+
   # -- Settings --
   systemd.services.mullvad-settings = {
     description = "Apply declared Mullvad settings";
@@ -99,6 +100,14 @@ in
     shell = pkgs.bash;
     description = user;
     extraGroups = [ "networkmanager" "wheel" ];
+  };
+
+
+  # -- SSH agent --
+  programs.ssh = {
+    startAgent = true;
+    agentTimeout = "1h";
+    extraConfig = "AddKeysToAgent yes";
   };
 
 
