@@ -109,9 +109,7 @@ in
       background_opacity = "0.70";
       window_padding_width = 10;
     };
-    extraConfig = ''
-      include ${configHome}/sway/noctalia
-    '';
+    extraConfig = "include themes/noctalia.conf";
   };
   xdg.configFile."kitty/kitty.conf".force = true;
   xdg.configFile."qt5ct/qt5ct.conf".force = true;
@@ -325,7 +323,7 @@ in
 
     # Border colors
     extraConfig = ''
-      include ${configHome}/.config/sway/noctalia
+      include ${configHome}/sway/noctalia
     '';
   };  
 
