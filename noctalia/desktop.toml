@@ -1,0 +1,375 @@
+[accessibility]
+font_scale = 1.1000000089406967
+
+[audio]
+spectrum_frame_rate = 165
+
+[bar.default]
+background_opacity = 0.8499999810010195
+end = [
+    "notifications",
+    "spacer_2",
+    "media",
+    "spacer_3",
+    "clipboard",
+    "spacer_4",
+    "network",
+    "spacer_5",
+    "bluetooth",
+    "spacer_6",
+    "volume",
+    "audio_visualizer",
+    "brightness",
+    "battery",
+    "spacer_7",
+    "screenshot",
+    "spacer_8",
+    "session"
+]
+font_weight = 380
+margin_ends = 0
+panel_overlap = 0
+radius = 0
+scale = 0.9500000067055225
+start = [ "launcher", "workspaces" ]
+thickness = 25
+widget_spacing = 10
+
+[bluetooth]
+connection_notifications = true
+
+[brightness]
+sync_all_monitors = true
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = false
+    timeout = 660.0
+
+[location]
+address = "Chicago"
+
+[lockscreen]
+fingerprint = false
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@DP-2",
+    "lockscreen-login-box@DP-3",
+    "lockscreen-login-box@DP-1"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-3"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[nightlight]
+enabled = true
+force = true
+temperature_day = 5200
+temperature_night = 5200
+
+[notification]
+monitors = [ "DP-2" ]
+
+[plugins]
+enabled = [ "noctalia/kaomoji" ]
+
+[shell]
+avatar_path = "/home/katoczka/pictures/icons/angry-kaomoji.png"
+button_borders = false
+card_borders = false
+circular_avatar = false
+corner_radius_scale = 0.0
+font_family = "Noto Serif CJK TC"
+input_borders = false
+lang = "en"
+popup_borders = false
+screen_time_enabled = true
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.launcher]
+    app_grid = true
+    compact = true
+    layout = "startmenu"
+
+        [shell.launcher.panels]
+        ignored = [ "polkit", "setup-wizard", "test" ]
+
+    [shell.panel]
+    transparency_mode = "soft"
+
+    [shell.screenshot]
+    directory = "/home/katoczka/pictures/screenshots"
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = false
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+[theme]
+builtin = "Kanagawa"
+community_palette = "Oxocarbon"
+mode = "dark"
+shell_mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "kitty", "luciole", "qt", "sway" ]
+    community_ids = [ "pywalfox", "neovim", "steam", "fastfetch" ]
+    enable_builtin_templates = true
+    enable_community_templates = true
+
+        [theme.templates.user.libreoffice]
+        input_path = "/home/katoczka/.config/noctalia/libreoffice/Theme_Colors.xcu"
+        output_path = "/home/katoczka/.local/state/noctalia/libreoffice-theme-staging/Theme_Colors.xcu"
+        post_hook = "PATH=/nix/store/phzh0ymkfypfmmcgcdmj6rhd73iypiax-python3-3.14.10/bin:/nix/store/3lp9m8c7cf6fnfsdsz0dsdq17yh2hl5w-zip-3.0/bin:/nix/store/ikqnks20bv9c28z43mzzph42idx2rydb-procps-4.0.7/bin:$PATH bash /home/katoczka/.config/noctalia/libreoffice/apply.sh"
+
+        [theme.templates.user.nvim]
+        input_path = "/home/katoczka/.config/noctalia/nvim-template.lua"
+        output_path = "/home/katoczka/.cache/nvim/noctalia.lua"
+        post_hook = "pkill -SIGUSR1 nvim"
+
+        [theme.templates.user.pywalfox]
+        input_path = "/nix/store/cpas6c0lb1l5215qvrcyl9mnml1qc5ka-pywalfox.json"
+        output_path = "/home/katoczka/.cache/wal/colors.json"
+        post_action = "firefox-theme"
+
+[wallpaper]
+directory = "/home/katoczka/pictures/wallpapers"
+transition = [ "crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe", "zoom" ]
+
+    [wallpaper.automation]
+    recursive = true
+
+    [wallpaper.default]
+    path = "/home/katoczka/pictures/wallpapers/1922.4462 - The Keeper of the Flock.jpg"
+
+    [wallpaper.last]
+    path = "/home/katoczka/pictures/wallpapers/1922.4462 - The Keeper of the Flock.jpg"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/katoczka/pictures/wallpapers/1922.4462 - The Keeper of the Flock.jpg"
+
+    [wallpaper.monitors.DP-2]
+    path = "/home/katoczka/pictures/wallpapers/1922.4462 - The Keeper of the Flock.jpg"
+
+    [wallpaper.monitors.DP-3]
+    path = "/home/katoczka/pictures/wallpapers/2019.1421 - The Roll Call of the Last Victims of the Terror.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/katoczka/pictures/wallpapers/1922.4462 - The Keeper of the Flock.jpg"
+
+[weather]
+unit = "imperial"
+
+[widget.launcher]
+custom_image = "/home/katoczka/pictures/icons/nixos.png"
+
+[widget.media]
+peek = true
+
+[widget.spacer_2]
+type = "spacer"
+
+[widget.spacer_3]
+type = "spacer"
+
+[widget.spacer_4]
+type = "spacer"
+
+[widget.spacer_5]
+type = "spacer"
+
+[widget.spacer_6]
+type = "spacer"
+
+[widget.spacer_7]
+enabled = false
+type = "spacer"
+
+[widget.spacer_8]
+type = "spacer"
+
+[widget.sysmon]
+visualization = "graph"
+
+[widget.workspaces]
+style = "minimal"

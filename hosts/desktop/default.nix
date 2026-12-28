@@ -1,9 +1,11 @@
-{ identity, ... }:
+{ config, pkgs, identity, ... }:
 {
   imports = [ ./hardware-configuration.nix ];
 
+
   # -- Encryption -- 
   boot.initrd.luks.devices."luks-de03c81d-e26f-42f1-8cb3-74a308049a99".device = "/dev/disk/by-uuid/de03c81d-e26f-42f1-8cb3-74a308049a99";
+
 
   # -- Storage (external SATA drive) --
   fileSystems."/mnt/sata-drive" = {
@@ -12,11 +14,33 @@
     options = [ "nofail" "noatime" "x-gvfs-show" "x-gvfs-name=Sata%20Drive" ];
   };
 
+
+  # -- NVIDIA (RTX 3070) -- NEW
+  services.xserver.videoDrivers = [ "nvidia" ];   # applies to Wayland too
+  hardware.nvidia = {
+    open = true;                    # NVIDIA's open kernel modules
+    modesetting.enable = true;      # required for Wayland
+    powerManagement.enable = true;  # preserves video memory across suspend
+
+    # Pinned: "rebuild update" will not change the driver version
+    package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+      version = "620.85.02";
+      sha256_64bit = "sha256-fk2KHmkMo9S5vVZQ0ZRQuGTvlw600Kizp038uEOV5TQ=";
+      openSha256 = "sha256-pMAfJikevW482raBJdRBfqMwP9tJemA2znTVJRumPCo=";
+      settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
+      persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
+    };
+  };
+  # Sway refuses to start on NVIDIA's driver without this flag
+  programs.sway.extraOptions = [ "--unsupported-gpu" ];
+
+
   # -- Forgor --
   systemd.tmpfiles.rules = [
     "d /mnt/sata-drive 0700 ${identity.username} users -"
   ];
   
+
   # -- Shared modules --
   home-manager.sharedModules = [
     ({ lib, config, pkgs, ... }: {
