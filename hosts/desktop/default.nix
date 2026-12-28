@@ -17,12 +17,22 @@
     "d /mnt/sata-drive 0700 ${identity.username} users -"
   ];
   
-  # -- Screenshot --
+  # -- Shared modules --
   home-manager.sharedModules = [
-    ({ lib, ... }: {
+    ({ lib, config, pkgs, ... }: {
       wayland.windowManager.sway.config.keybindings = lib.mkOptionDefault {
         "--release Alt_R" = "exec noctalia msg screenshot-region";
       };
+      # GUI for multimonitor setups
+      home.packages = [ pkgs.nwg-displays ];
+
+      xdg.configFile."sway/outputs".source = config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/.config/nix/hosts/desktop/sway-outputs";
+
+      # NEW: Sway loads the saved layout (replaces the hardcoded output block)
+      wayland.windowManager.sway.extraConfig = ''
+        include ${config.xdg.configHome}/sway/outputs
+      '';
     })
   ];
 

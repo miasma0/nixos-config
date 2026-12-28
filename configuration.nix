@@ -106,7 +106,7 @@ in
   # -- SSH agent --
   programs.ssh = {
     startAgent = true;
-    agentTimeout = "240s";
+    agentTimeout = "6000s";
     extraConfig = "AddKeysToAgent yes";
   };
 
