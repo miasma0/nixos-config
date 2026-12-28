@@ -35,6 +35,10 @@
   programs.sway.extraOptions = [ "--unsupported-gpu" ];
 
 
+  # -- Disk write monitoring -- NEW
+  environment.systemPackages = with pkgs; [ smartmontools iotop-c ];
+
+
   # -- Forgor --
   systemd.tmpfiles.rules = [
     "d /mnt/sata-drive 0700 ${identity.username} users -"
