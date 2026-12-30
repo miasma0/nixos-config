@@ -141,22 +141,6 @@
         "type": "github"
       }
     },
-    "noctalia-community": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1798581610,
-        "narHash": "sha256-L6zeFurn1vO8YBYUWWWZ3ktWuMK+fR3El9tEg/5IoJk=",
-        "owner": "noctalia-dev",
-        "repo": "community-templates",
-        "rev": "3879edae251ea8da6b39a1c7323f9c58722f624c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "community-templates",
-        "type": "github"
-      }
-    },
     "noctalia-plugins": {
       "flake": false,
       "locked": {
@@ -192,7 +176,6 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
-        "noctalia-community": "noctalia-community",
         "noctalia-plugins": "noctalia-plugins",
         "private": "private"
       }

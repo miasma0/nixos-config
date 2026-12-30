@@ -1,0 +1,17 @@
+id = "local/battery"
+name = "Battery details"
+version = "1.0.0"
+plugin_api = 43
+author = "local"
+license = "MIT"
+icon = "battery"
+description = "Combined and per-pack charge and health."
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 360
+height = 360
+placement = "attached"
+position = "auto"
+open_near_click = true

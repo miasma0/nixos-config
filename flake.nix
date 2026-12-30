@@ -14,14 +14,16 @@
     # Pinned in flake.lock. Provides pacakge, nixosModules, homeModules
     noctalia.url = "github:noctalia-dev/noctalia";
 
-    # Noctalia plugins and community templates
-    noctalia-plugins = { url = "github:noctalia-dev/official-plugins"; flake = false; };
-    noctalia-community = { url = "github:noctalia-dev/community-templates"; flake = false; };
+    # Official Noctalia plugins, pinned in flake.lock
+    noctalia-plugins = {
+      url = "github:noctalia-dev/official-plugins";
+      flake = false;
+    };
 
     # File manager
     luciole.url = "github:noctalia-dev/luciole/cachix";
 
-    # Firefox extension (pywalfox)
+    # Firefox extensions (pywalfox, uBlock Origin)
     firefox-addons = {
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -31,31 +33,29 @@
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
 
-  outputs = inputs@{ nixpkgs, home-manager, noctalia, luciole, private, ... }: 
+  outputs = inputs@{ nixpkgs, home-manager, noctalia, luciole, private, ... }:
     let
       identity = private.lib.identity;
-    in 
+    in
     {
       nixosConfigurations.${identity.hostname} = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs identity; };
         modules = [
           ./configuration.nix
-	  ./hosts/${identity.machine}
-  	  noctalia.nixosModules.default
-	  luciole.nixosModules.default
-  	  home-manager.nixosModules.home-manager
-	  {
-	    home-manager.useGlobalPkgs = true;
-	    home-manager.useUserPackages = true;
-	    home-manager.extraSpecialArgs = { inherit inputs identity; };
-	    home-manager.users.${identity.username} = import ./home.nix;
-	  }
+          ./hosts/${identity.machine}
+          noctalia.nixosModules.default
+          luciole.nixosModules.default
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.extraSpecialArgs = { inherit inputs identity; };
+            home-manager.users.${identity.username} = import ./home.nix;
+          }
         ];
       };
     };
 }
-

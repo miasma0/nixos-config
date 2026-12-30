@@ -3,7 +3,7 @@
   imports = [ ./hardware-configuration.nix ];
 
 
-  # -- Encryption -- 
+  # -- Encryption --
   boot.initrd.luks.devices."luks-de03c81d-e26f-42f1-8cb3-74a308049a99".device = "/dev/disk/by-uuid/de03c81d-e26f-42f1-8cb3-74a308049a99";
 
 
@@ -15,7 +15,7 @@
   };
 
 
-  # -- NVIDIA (RTX 3070) -- NEW
+  # -- NVIDIA (RTX 3070) --
   services.xserver.videoDrivers = [ "nvidia" ];   # applies to Wayland too
   hardware.nvidia = {
     open = true;                    # NVIDIA's open kernel modules
@@ -31,11 +31,11 @@
       persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
     };
   };
-  # Sway refuses to start on NVIDIA's driver without this flag
+  # -- Sway refuses to start on NVIDIA's driver without this flag --
   programs.sway.extraOptions = [ "--unsupported-gpu" ];
 
 
-  # -- Disk write monitoring -- NEW
+  # -- Disk write monitoring --
   environment.systemPackages = with pkgs; [ smartmontools iotop-c ];
 
 
@@ -43,26 +43,9 @@
   systemd.tmpfiles.rules = [
     "d /mnt/sata-drive 0700 ${identity.username} users -"
   ];
-  
 
-  # -- Shared modules --
-  home-manager.sharedModules = [
-    ({ lib, config, pkgs, ... }: {
-      wayland.windowManager.sway.config.keybindings = lib.mkOptionDefault {
-        "--release Alt_R" = "exec noctalia msg screenshot-region";
-      };
-      # GUI for multimonitor setups
-      home.packages = [ pkgs.nwg-displays ];
 
-      xdg.configFile."sway/outputs".source = config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/.config/nix/hosts/desktop/sway-outputs";
-
-      # NEW: Sway loads the saved layout (replaces the hardcoded output block)
-      wayland.windowManager.sway.extraConfig = ''
-        include ${config.xdg.configHome}/sway/outputs
-      '';
-    })
-  ];
+  home-manager.sharedModules = [ ./home.nix ];
 
   # Most users should NEVER change this value after the initial install, for any reason,
   # even if you've upgraded your system to a new NixOS release.

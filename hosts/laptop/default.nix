@@ -25,12 +25,12 @@
       CPU_BOOST_ON_BAL = 1;
       CPU_BOOST_ON_SAV = 0;
 
-      # -- CPU Hardware P-state (CPU can temporarily increase performance if work gets sizeable speed boost) -- 
+      # -- CPU Hardware P-state (CPU can temporarily increase performance if work gets sizeable speed boost) --
       CPU_HWP_DYN_BOOST_ON_PRF = 1;
       CPU_HWP_DYN_BOOST_ON_BAL = 1;
       CPU_HWP_DYN_BOOST_ON_SAV = 1;
 
-      # -- How aggressive devices like SSDs, Wi-Fi, and GPU go into low-power -- 
+      # -- How aggressive devices like SSDs, Wi-Fi, and GPU go into low-power --
       PCIE_ASPM_ON_PRF = "performance";
       PCIE_ASPM_ON_BAL = "powersave";
       PCIE_ASPM_ON_SAV = "powersupersave";
@@ -41,51 +41,9 @@
   # -- Closing lid suspends, then hibernates after 3h --
   services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
   systemd.sleep.settings.Sleep.HibernateDelaySec = "3h";
-  
-  # -- Noctalia's suspend also goes to hibernate after 3h --
-  home-manager.sharedModules = [
-    {
-      xdg.configFile."noctalia/session.toml".text = ''
-        [[shell.session.actions]]
-        action = "lock"
 
-        [[shell.session.actions]]
-        action = "logout"
-        enabled = false
+  home-manager.sharedModules = [ ./home.nix ];
 
-        [[shell.session.actions]]
-        action = "lock_and_suspend"
-        command = "systemctl suspend-then-hibernate"
-
-        [[shell.session.actions]]
-        action = "reboot"
-
-        [[shell.session.actions]]
-        action = "shutdown"
-        destructive = true
-      '';
-
-      xdg.configFile."noctalia/idle.toml".text = ''
-        [idle.behavior.suspend]
-        enabled = true
-        timeout = 900
-        action = "command"
-        command = "systemctl suspend-then-hibernate"
-      '';  
-    }
-
-    # Second entry: Print Screen key
-    (
-      { lib, ... }: {
-        wayland.windowManager.sway.config.keybindings = lib.mkOptionDefault {
-          "Print" = "exec noctalia msg screenshot-region";
-        };
-      }
-    )
-
-  ];
-
- 
   # Most users should NEVER change this value after the initial install, for any reason,
   # even if you've upgraded your system to a new NixOS release.
   #

@@ -1,112 +1,106 @@
-# 0. Pre-requisite knowledge
-There will be placeholders within some of these files, make sure you lookout for them.
-- <username>
-- <hostname>
-- <machine>
-- <name>
-- <email>
+# NixOS configuration (desktop and laptop)
 
----
+## What this is
+NixOS builds a whole system from text files. You edit the files, run one command, and the system matches them. If something breaks, reboot and pick the previous entry in the boot menu.
 
-# 1. Initial setup
-You want to install a headless NixOS installation on your machine. Once you boot into Nix, you'll want to setup git, so run the following commands.
-'''bash
-nix-shell -p git
-git config --global credential.helper "cache --timeout=3600"
-mkdir -p ~/.config/nix
-git clone https://codeberg.org/schedio/nixos-config ~/.config/nix  # <repo-url>
-cd ~/.config/nix
-'''
-Do not leave nix-shell until step 4 is complete. 
+| Term | Meaning |
+|---|---|
+| Flake (`flake.nix`) | Entry point. Lists where software comes from. |
+| `flake.lock` | Exact versions of those sources, so both machines build the same thing. |
+| NixOS module | System settings (boot, network, users). |
+| Home Manager | Your user settings (shell, apps, keybindings). |
+| Host | One machine's folder under `hosts/`. Its values win over shared ones. |
 
----
+The desktop environment is **Sway** (window manager) with **Noctalia** (bar, launcher, notifications, colors taken from the wallpaper).
 
-# 2. Configure device-specific files
+## Project structure
+```text
+~/.config/nix
+├── flake.nix, flake.lock        sources and versions
+├── configuration.nix            system settings, both machines
+├── home.nix                     user settings, both machines
+├── rebuild.nix                  the `rebuild` command
+├── modules/home
+│   ├── noctalia/                shell and theming (self-contained)
+│   │   ├── default.nix
+│   │   ├── templates/           Pywalfox and LibreOffice colors
+│   │   ├── plugins/battery/     battery panel (enabled on laptop)
+│   │   └── wallpapers/          the one committed wallpaper
+│   ├── sway.nix                 keybindings, monitors
+│   ├── firefox.nix              `main` and `school` profiles
+│   └── notes.nix                zk notes, Syncthing
+├── hosts
+│   ├── desktop/                 NVIDIA, SATA drive
+│   │   ├── default.nix          system settings
+│   │   ├── home.nix             user settings
+│   │   ├── hardware-configuration.nix
+│   │   └── sway-outputs         monitor layout
+│   └── laptop/                  ThinkPad T480, power saving
+│       ├── default.nix
+│       ├── home.nix
+│       ├── hardware-configuration.nix
+│       └── sway-outputs
+├── private/                     placeholder; real values in /etc/private
+└── example/                     template for /etc/private/flake.nix
+```
 
-### 2a. Hardware configuration
-'''bash
-mkdir -p hosts/<machine>
-cp /etc/nixos/hardware-configuration.nix hosts/<machine>/
-'''
+## Everyday use
+| Command or key | Does |
+|---|---|
+| `rebuild` | Pull, build, commit, switch, push |
+| `rebuild update` | Same, after updating software versions |
+| `battery` | Charge and health per pack (laptop) |
+| `nwg-displays` | Arrange monitors |
+| Super+Enter | Terminal |
+| Super+d | Launcher |
+| Super + backtick | Control center |
+| Super+Tab / Super+Shift+Tab | Next / previous active workspace on this monitor |
+| Super+n | Quick note |
+| Super+i | Files |
+| Print (laptop), Right Alt (desktop) | Screenshot |
 
-### 2b. Copy LUKS line
-'''bash
-grep -n "boot.initrd.luks" /etc/nixos/configuration.nix
-'''
+Where to change things: a setting for both machines goes in `home.nix` or `modules/`; a setting for one machine goes in `hosts/<device>/`.
 
-### 2c. Paste LUKS line
-Make the file default.nix under hosts/<machine>/ and append the following
-'''nix
-{ ... }:
-{
-  imports = [ ./hardware-configuration.nix ];
+Settings changed in the Noctalia window are saved to `~/.local/state/noctalia/settings.toml`, and **override these files**. To keep a change, copy it into Nix, then delete it from that file.
 
-  # -- Encryption -- paste the line from 2b here
-  boot.initrd.luks.devices."luks-XXXX".device = "/dev/disk/by-uuid/XXXX";
-}
-'''
-For laptops, don't forget to add the power, sleep, and Noctalia modules. 
+## Install on a new machine
+`<machine>` is `desktop` or `laptop`. `<hostname>` is whatever you set in step 3.
 
-### 2d. Check 'stateVersion'
-'''bash
-grep stateVersion /etc/nixos/configuration.nix
-grep -rn stateVersion ~/.config/nix --include='*.nix'
-'''
-If there is a difference or no results appear, edit 'hosts/<machine>/default.nix' and add the folowing line inside the outer '{ }'
-'''nix
-system.stateVersion = "XX.YY";   # the value from the first grep
-'''
+1. Install NixOS without a desktop, with flakes used as shown below.
+2. Get the repo:
+   ```bash
+   nix-shell -p git
+   git config --global credential.helper "cache --timeout=3600"
+   git clone https://codeberg.org/schedio/nixos-config ~/.config/nix
+   cd ~/.config/nix
+   ```
+3. Create the private file from `example/etc_private_flake.nix`. Never put passwords or keys in it.
+   ```bash
+   sudo mkdir -p /etc/private
+   sudo cp example/etc_private_flake.nix /etc/private/flake.nix
+   sudo nano /etc/private/flake.nix
+   sudo chmod 755 /etc/private
+   sudo chmod 644 /etc/private/flake.nix
+   ```
+4. Use this machine's hardware file:
+   ```bash
+   cp /etc/nixos/hardware-configuration.nix hosts/<machine>/
+   grep -n "boot.initrd.luks" /etc/nixos/configuration.nix
+   ```
+   In the existing `hosts/<machine>/default.nix`, **replace** the `boot.initrd.luks` line with the one printed. Check that `system.stateVersion` matches a new hardware install before the first build; never change it afterwards.
+5. Build and reboot:
+   ```bash
+   git add --all
+   sudo env PATH="$PATH" NIX_CONFIG="experimental-features = nix-command flakes
+   extra-substituters = https://noctalia.cachix.org
+   extra-trusted-public-keys = noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" \
+     nixos-rebuild boot --flake .#<hostname> --override-input private path:/etc/private
+   reboot
+   ```
 
----
-
-# 3. Create /etc/private
-This will hold all personally identifiable information, this is kept out of the repo
-'''bash
-sudo mkdir -p /etc/private
-sudo nano /etc/private/flake.nix
-'''
-Edit flake.nix using the template found in ~/.config/nix/examples/etc_private_flake.nix
-
-By no circumstances should you add passwords or keys in this file
-
-Run the following lines to make /etc/private/flake.nix read and writable. 
-'''bash
-sudo chmod 755 /etc/private
-sudo chmod 644 /etc/private/flake.nix
-'''
-
----
-
-# 4. Stage and build
-'''bash
-git add --all
-git status
-sudo env PATH="$PATH" NIX_CONFIG="experimental-features = nix-command flakes
-extra-substituters = https://noctalia.cachix.org
-extra-trusted-public-keys = noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" \
-  nixos-rebuild boot --flake .#<hostname> --override-input private path:/etc/private
-'''
-Don't forget to replace '.#<hostname> with the desired hostname, same as the one filled out in /etc/private/flake.nix. After you run the three command you should reboot. 
-
-Once you successfully boot, use 'rebuild' or 'rebuild update'. 
-
----
-
-# 5. Manual setup
-Logins and syncing will need manual intervention unfortunately. 
-**Accounts and apps**
-- Mullvad: `mullvad account login`, then `sudo systemctl restart mullvad-settings` and check with `mullvad status`.
-- Firefox: Restart afterwards so theme can be enabled. 
-- Thunderbird: 
-- Signal:
-- Slack: 
-- MAL: Komikku
-- Steam: 
-- KeePassXC: copy your database from backup and open it.
- 
-**Syncthing**
-1. Open http://127.0.0.1:8384 and go to Actions, then Show ID.
-2. On your phone, add that ID as a new device.
-3. On your phone, share the notes folder with it.
-4. Wait for `~/documents/chronicon` to fill before writing new notes.
-
+## Manual steps (logins and files not in the repo)
+- Mullvad: `mullvad account login`, then `sudo systemctl restart mullvad-settings`.
+- Thunderbird, Signal, Slack, Komikku, Steam: sign in.
+- KeePassXC: copy your database into `~/documents/.keepass`.
+- Pictures: copy icons into `~/pictures/icons` and extra wallpapers into `~/pictures/wallpapers`.
+- Syncthing: open http://127.0.0.1:8384, Actions, Show ID. Add it on your phone and share the notes folder. Wait for `~/documents/chronicon` to fill before writing notes.

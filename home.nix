@@ -1,29 +1,18 @@
-{ config, pkgs, inputs, lib, identity, ... }: 
-
-let
-  mod = "Mod4";
-  ipc = "noctalia msg";
-  configHome = config.xdg.configHome;
-
-  # KeePassXC is Qt; qt5ct and qt6ct take the same settings
-  qtctConfig = dir: ''
-    [Appearance]
-    color_scheme_path=${configHome}/${dir}/colors/noctalia.conf
-    custom_palette=true
-    style=Fusion
-  '';
-in
+{ config, pkgs, inputs, ... }:
 {
-  imports = [ 
+  imports = [
     inputs.luciole.homeModules.default
-    ./rebuild.nix 
-    ./noctalia
+    ./modules/home/noctalia
+    ./modules/home/sway.nix
+    ./modules/home/firefox.nix
+    ./modules/home/notes.nix
+    ./rebuild.nix
   ];
 
   home.stateVersion = "26.11";
 
   # -- Packages --
-  home.packages = with pkgs; [ 
+  home.packages = with pkgs; [
     keepassxc
     signal-desktop
     komikku
@@ -33,11 +22,7 @@ in
     fzf
   ];
 
-  xdg.configFile."qt5ct/qt5ct.conf".text = qtctConfig "qt5ct";
-  xdg.configFile."qt6ct/qt6ct.conf".text = qtctConfig "qt6ct";
-
-
-  # -- Terminal -- 
+  # -- Terminal --
   programs.kitty = {
     enable = true;
     settings = {
@@ -47,8 +32,6 @@ in
     extraConfig = "include themes/noctalia.conf";
   };
   xdg.configFile."kitty/kitty.conf".force = true;
-  xdg.configFile."qt5ct/qt5ct.conf".force = true;
-  xdg.configFile."qt6ct/qt6ct.conf".force = true;
 
   # Shortcut to home.nix and configuration.nix
   programs.bash.enable = true;
@@ -58,20 +41,19 @@ in
     quick = "zk quick";
   };
 
-
   # -- Neovim --
   programs.neovim = {
     enable = true;
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
-    plugins = with pkgs; [ 
+    plugins = with pkgs; [
       vimPlugins.base16-nvim
-      vimPlugins.telescope-nvim 
+      vimPlugins.telescope-nvim
       {
         plugin = vimPlugins.zk-nvim;
-	type = "lua";
-	config = ''require("zk").setup({ picker = "telescope" })'';
+        type = "lua";
+        config = ''require("zk").setup({ picker = "telescope" })'';
       }
     ];
     extraPackages = [ pkgs.wl-clipboard ];
@@ -99,99 +81,16 @@ in
     '';
   };
 
-
-  # Zettlekasten
-  programs.zk = {
-    enable = true;
-    settings = {
-      notebook.dir = "${config.home.homeDirectory}/documents/chronicon";
-      note.language = "en";
-      note.dir = "inbox";
-      note.filename = "{{format-date now '%Y%m%d%H%M'}}-{{slug title}}";
-      format.markdown.link-format = "markdown";
-      alias = {
-        edlast = "zk edit --limit 1 --sort modified- $@";
-        recent = "zk edit --sort created- --created-after 'last two weeks' --interactive";
-        lucky = "zk edit --sort random --limit 1";
-        t = "zk edit --interactive --tag $@";
-        quick = "${pkgs.writeShellScript "zk-quick" ''
-          cd "${config.home.homeDirectory}/documents/chronicon" || exit 1
-          read -r -p "Title: " title
-          path=$(${pkgs.zk}/bin/zk new inbox --title "$title" --print-path) || exit 1
-          exec ${config.programs.neovim.finalPackage}/bin/nvim + '+startinsert!' "$path"
-        ''}";
-      };
-    };
-  };
-
-  # -- Browser --
-
-  programs.firefox = {
-    enable = true;
-    policies.DownloadDirectory = config.xdg.userDirs.download;
-    policies.ExtensionSettings."pywalfox@frewacom.org" = {
-      installation_mode = "normal_installed";
-      install_url = "file://${inputs.firefox-addons.packages.${pkgs.stdenv.hostPlatform.system}.pywalfox}/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/pywalfox@frewacom.org.xpi";
-      updates_disabled = true;
-    };
-  };
-
-
-
-  # Syncthing
-  services.syncthing = {
-    enable = true;
-    settings = {
-      options = {
-        localAnnounceEnabled = false;
-	natEnabled = false;
-	urAccepted = -1;
-	crashReportingEnabled = false;
-      };
-      devices.phone.id = identity.syncthing.phone;
-      devices.desktop.id = identity.syncthing.desktop;
-      devices.laptop.id = identity.syncthing.laptop;
-
-      # -- Shared directories --
-      folders.notes = {
-        path = "${config.home.homeDirectory}/documents/chronicon/inbox";
-        devices = [ "phone" "desktop" "laptop" ];
-        versioning = {
-          type = "staggered";
-          params.maxAge = "2592000";
-        };
-      };
-      folders.keepass = {
-        path = "${config.home.homeDirectory}/documents/.keepass";
-        devices = [ "desktop" "laptop" ];
-      };
-      folders.txt = {
-        path = "${config.home.homeDirectory}/documents/txt";
-        devices = [ "desktop" "laptop" ];
-      };
-      folders.wallpapers = {
-        path = "${config.home.homeDirectory}/pictures/wallpapers";
-	devices = [ "desktop" "laptop" ];
-      };
-      folders.icons = {
-        path = "${config.home.homeDirectory}/pictures/icons";
-	devices = [ "desktop" "laptop" ];
-      };
-    };
-  };
-
-
   # -- PDF/EPUB reader --
   programs.zathura = {
     enable = true;
     package = pkgs.zathura.override {
       plugins = with pkgs.zathuraPkgs; [
         zathura_pdf_mupdf
-	# zathura_cb this does comic books supposedly
+        # zathura_cb this does comic books supposedly
       ];
     };
   };
-
 
   # -- Files (luciole) --
   programs.luciole.enable = true;
@@ -212,75 +111,14 @@ in
     desktop     = null;
     templates   = null;
     publicShare = null;
-    projects     = null;
+    projects    = null;
   };
 
-  # -- Quick tempfiles location --
+  # Folders that other settings point at
   systemd.user.tmpfiles.rules = [
-    "d %h/documents/chronicon/inbox 0700 - - -"
+    "d %h/documents/.keepass 0700 - - -"
+    "d %h/pictures/wallpapers 0755 - - -"
+    "d %h/pictures/icons 0755 - - -"
+    "d %h/pictures/screenshots 0755 - - -"
   ];
-
-
-  # -- Sway (installed sys wide in configuration.nix)
-  wayland.windowManager.sway = {
-    enable = true;
-    package = null;
-
-    config = {
-      modifier = mod;
-      terminal = "kitty";
-      bars = [ ];
-      startup = [ 
-        { command = "noctalia"; }
-	{ command = "${pkgs.autotiling}/bin/autotiling"; }
-      ];
-
-      gaps = {
-        inner = 6;
-	outer = 6;
-      };
-
-      # Titlebars, borders, colors
-      window = {
-        border = 1; 
-	titlebar = false; 
-	commands = [
-	  {
-            criteria = { app_id = "dev.noctalia.Noctalia"; };
-            command = "floating enable, move position center";
-	  }
-	  {
-	    criteria.app_id = "quick";
-	    command = "floating enable, resize set 900 600";
-	  }
-	];
-      };
-      floating = { 
-        border = 1; 
-      	titlebar = false; 
-      };
-
-      keybindings = lib.mkOptionDefault {
-        "${mod}+d" = "exec ${ipc} panel-toggle launcher";
-        "${mod}+Tab" = "exec ${ipc} panel-toggle control-center";
-        "${mod}+comma" = "exec ${ipc} settings-toggle";
-	"${mod}+n" = "exec ${pkgs.kitty}/bin/kitty --class quick ${pkgs.zk}/bin/zk quick";
-        "--locked XF86AudioRaiseVolume" = "exec ${ipc} volume-up";
-        "--locked XF86AudioLowerVolume" = "exec ${ipc} volume-down";
-        "--locked XF86AudioMute" = "exec ${ipc} volume-mute";
-        "--locked XF86MonBrightnessUp" = "exec ${ipc} brightness-up";
-        "--locked XF86MonBrightnessDown" = "exec ${ipc} brightness-down";
-
-	# File manager
-	"${mod}+i" = "exec luciole";
-      };
-    };
-
-    # Border colors
-    extraConfig = ''
-      include ${configHome}/sway/noctalia
-    '';
-  };  
-
 }
-
