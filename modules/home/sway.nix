@@ -57,10 +57,10 @@ in
         "${mod}+grave" = "exec ${ipc} panel-toggle control-center";
         "${mod}+comma" = "exec ${ipc} settings-toggle";
         "${mod}+n" = "exec ${pkgs.kitty}/bin/kitty --class quick ${pkgs.zk}/bin/zk quick";
-	"${mod}+Shift+H" = "move left";
-        "${mod}+Shift+J" = "move down";
-        "${mod}+Shift+K" = "move up";
-        "${mod}+Shift+L" = "move right";
+	"${mod}+Shift+h" = "move left";
+        "${mod}+Shift+j" = "move down";
+        "${mod}+Shift+k" = "move up";
+        "${mod}+Shift+l" = "move right";
         "--locked XF86AudioRaiseVolume" = "exec ${ipc} volume-up";
         "--locked XF86AudioLowerVolume" = "exec ${ipc} volume-down";
         "--locked XF86AudioMute" = "exec ${ipc} volume-mute";
