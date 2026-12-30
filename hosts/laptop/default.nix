@@ -9,33 +9,69 @@
   # -- Boot --
   boot.initrd.luks.devices."luks-93a9f498-6ab0-45cf-b20e-cd192a3f0f7d".device = "/dev/disk/by-uuid/93a9f498-6ab0-45cf-b20e-cd192a3f0f7d";
 
+
+  # -- Only TLP can manage charge t
+  # Only TLP manages charge thresholds
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (action.id == "org.freedesktop.UPower.enable-charging-limit") {
+        return polkit.Result.NO;
+      }
+    });
+  '';
+
+  # Keep UPower's saved limit off, so it doesn't apply its own at startup
+  systemd.tmpfiles.rules = [
+    "f+ /var/lib/upower/charging-threshold-status 0644 root root - 0"
+  ];
+
+
   # -- Power management --
   services.power-profiles-daemon.enable = false;
   services.tlp = {
     enable = true;
     pd.enable = true;
     settings = {
+      # -- Manual select for profiles --
+      TLP_AUTO_SWITCH = 2;
+      TLP_PROFILE_AC = "PRF";
       TLP_PROFILE_BAT = "SAV";
-      # -- Weigh speed vs power --
-      CPU_ENERGY_PERF_POLICY_ON_PRF = "balance_performance";
-      CPU_ENERGY_PERF_POLICY_ON_BAL = "balance_power";
+
+      # -- How aggressively the CPU aims for performance / power --
+      CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
+      CPU_ENERGY_PERF_POLICY_ON_BAT = "balance_power";
       CPU_ENERGY_PERF_POLICY_ON_SAV = "power";
 
-      # -- CPU turbo (cores can go above base clock for short bursts) --
-      CPU_BOOST_ON_PRF = 1;
-      CPU_BOOST_ON_BAL = 1;
-      CPU_BOOST_ON_SAV = 0;
+      # -- CPU turbo boost
+      CPU_BOOST_ON_AC = 1;
+      CPU_BOOST_ON_BAT = 1;
+      CPU_BOOST_ON_SAV = 1;
 
-      # -- CPU Hardware P-state (CPU can temporarily increase performance if work gets sizeable speed boost) --
-      CPU_HWP_DYN_BOOST_ON_PRF = 1;
-      CPU_HWP_DYN_BOOST_ON_BAL = 1;
+      # -- Intel HWP dynamic boost
+      CPU_HWP_DYN_BOOST_ON_AC = 1;
+      CPU_HWP_DYN_BOOST_ON_BAT = 1;
       CPU_HWP_DYN_BOOST_ON_SAV = 0;
 
-      # -- How aggressive devices like SSDs, Wi-Fi, and GPU go into low-power --
-      PCIE_ASPM_ON_PRF = "performance";
-      PCIE_ASPM_ON_BAL = "powersave";
+      # -- PCIE link power and runtime power management --
+      PCIE_ASPM_ON_AC = "performance";
+      PCIE_ASPM_ON_BAT = "powersave";
       PCIE_ASPM_ON_SAV = "powersupersave";
-    };
+      RUNTIME_PM_ON_AC = "on";
+      RUNTIME_PM_ON_BAT = "auto";
+
+      # -- Wi-Fi, audio, USB, Ethernet --
+      WIFI_PWR_ON_AC = "off";
+      WIFI_PWR_ON_BAT = "on";
+      SOUND_POWER_SAVE_ON_AC = 1;
+      SOUND_POWER_SAVE_ON_BAT = 1;
+      USB_AUTOSUSPEND = 1;
+      WOL_DISABLE = "Y";
+
+      # -- Battery threshold -- 
+      START_CHARGE_THRESH_BAT0 = 80;
+      STOP_CHARGE_THRESH_BAT0 = 85;
+      START_CHARGE_THRESH_BAT1 = 80;
+      STOP_CHARGE_THRESH_BAT1 = 85;    };
   };
   services.upower.enable = true;
 
