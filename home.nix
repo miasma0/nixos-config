@@ -151,13 +151,23 @@ in
       devices.phone.id = identity.syncthing.phone;
       devices.desktop.id = identity.syncthing.desktop;
       devices.laptop.id = identity.syncthing.laptop;
+
+      # -- Shared directories --
       folders.notes = {
-        path = "${config.home.homeDirectory}/documents/chronicon";
-        devices = [ "phone" ];
+        path = "${config.home.homeDirectory}/documents/chronicon/inbox";
+        devices = [ "phone" "desktop" "laptop" ];
         versioning = {
           type = "staggered";
           params.maxAge = "2592000";
         };
+      };
+      folders.keepass = {
+        path = "${config.home.homeDirectory}/documents/.keepass";
+        devices = [ "desktop" "laptop" ];
+      };
+      folders.txt = {
+        path = "${config.home.homeDirectory}/documents/txt";
+        devices = [ "desktop" "laptop" ];
       };
       folders.wallpapers = {
         path = "${config.home.homeDirectory}/pictures/wallpapers";
