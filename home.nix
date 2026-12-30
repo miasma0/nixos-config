@@ -20,6 +20,7 @@
     btop
     libreoffice
     thunderbird
+    ladybird
     fzf
   ];
 
@@ -38,8 +39,8 @@
   # Shortcut to home.nix and configuration.nix
   programs.bash.enable = true;
   programs.bash.shellAliases = {
-    hosts = "cd ~/.config/nix/hosts/";
-    config = "cd ~/.config/nix/";
+    hosts = "cd ~/.config/nix/hosts/ && ls";
+    config = "cd ~/.config/nix/ && ls";
     quick = "zk quick";
     reddit = "~/documents/.scripts/reddit-connect.sh";
     status = "~/documents/.scripts/status.sh";
