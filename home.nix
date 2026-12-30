@@ -11,6 +11,7 @@
 
   home.stateVersion = "26.11";
 
+
   # -- Packages --
   home.packages = with pkgs; [
     keepassxc
@@ -21,6 +22,7 @@
     thunderbird
     fzf
   ];
+
 
   # -- Terminal --
   programs.kitty = {
@@ -39,6 +41,8 @@
     home = "vim ~/.config/nix/home.nix";
     config = "vim ~/.config/nix/configuration.nix";
     quick = "zk quick";
+    reddit = "~/documents/.scripts/reddit-connect.sh";
+    status = "~/documents/.scripts/status.sh";
   };
 
   # -- Neovim --
@@ -81,6 +85,7 @@
     '';
   };
 
+
   # -- PDF/EPUB reader --
   programs.zathura = {
     enable = true;
@@ -91,6 +96,7 @@
       ];
     };
   };
+
 
   # -- Files (luciole) --
   programs.luciole.enable = true;

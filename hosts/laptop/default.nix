@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -15,6 +15,7 @@
     enable = true;
     pd.enable = true;
     settings = {
+      TLP_PROFILE_BAT = "SAV";
       # -- Weigh speed vs power --
       CPU_ENERGY_PERF_POLICY_ON_PRF = "balance_performance";
       CPU_ENERGY_PERF_POLICY_ON_BAL = "balance_power";
@@ -28,7 +29,7 @@
       # -- CPU Hardware P-state (CPU can temporarily increase performance if work gets sizeable speed boost) --
       CPU_HWP_DYN_BOOST_ON_PRF = 1;
       CPU_HWP_DYN_BOOST_ON_BAL = 1;
-      CPU_HWP_DYN_BOOST_ON_SAV = 1;
+      CPU_HWP_DYN_BOOST_ON_SAV = 0;
 
       # -- How aggressive devices like SSDs, Wi-Fi, and GPU go into low-power --
       PCIE_ASPM_ON_PRF = "performance";
@@ -40,7 +41,7 @@
 
   # -- Closing lid suspends, then hibernates after 3h --
   services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
-  systemd.sleep.settings.Sleep.HibernateDelaySec = "3h";
+  systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
 
   home-manager.sharedModules = [ ./home.nix ];
 
