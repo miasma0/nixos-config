@@ -1,6 +1,8 @@
 # Desktop-only user settings. These win over the shared ones.
-{ lib, ... }:
+{ lib, config, pkgs, ... }:
 {
+  programs.steam.enable = true;
+
   programs.noctalia.settings.notification.monitors = [ "DP-1" ];
 
   wayland.windowManager.sway.config = {
