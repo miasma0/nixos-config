@@ -43,6 +43,7 @@
     quick = "zk quick";
     reddit = "~/documents/.scripts/reddit-connect.sh";
     status = "~/documents/.scripts/status.sh";
+    new = "zk new ~/documents/chronicon/inbox";
   };
 
   # -- Neovim --
