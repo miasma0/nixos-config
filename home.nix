@@ -38,8 +38,8 @@
   # Shortcut to home.nix and configuration.nix
   programs.bash.enable = true;
   programs.bash.shellAliases = {
-    home = "vim ~/.config/nix/home.nix";
-    config = "vim ~/.config/nix/configuration.nix";
+    hosts = "cd ~/.config/nix/hosts/";
+    config = "cd ~/.config/nix/";
     quick = "zk quick";
     reddit = "~/documents/.scripts/reddit-connect.sh";
     status = "~/documents/.scripts/status.sh";
