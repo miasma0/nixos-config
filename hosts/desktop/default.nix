@@ -35,6 +35,10 @@
   programs.sway.extraOptions = [ "--unsupported-gpu" ];
 
 
+  # -- Steam --
+  programs.steam.enable = true;
+
+
   # -- Disk write monitoring --
   environment.systemPackages = with pkgs; [ smartmontools iotop-c ];
 
