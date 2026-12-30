@@ -15,9 +15,9 @@ let
 in
 {
   imports = [ 
-    inputs.noctalia.homeModules.default
     inputs.luciole.homeModules.default
     ./rebuild.nix 
+    ./noctalia
   ];
 
   home.stateVersion = "26.11";
@@ -32,71 +32,6 @@ in
     thunderbird
     fzf
   ];
-
-  # -- Noctalia --
-  programs.noctalia = {
-    enable = true;
-    settings.idle.behavior.lock = {
-      enabled = true;
-      action = "lock";
-      timeout = 120;
-    };
-    settings.theme = {
-      mode = "dark";
-      source = "wallpaper";
-      templates = {
-        enable_builtin_templates = true;
-	builtin_ids = [ "kitty" "sway" "btop" "qt" ];
-	enable_community_templates = false;
-	community_ids = [ "pywalfox" "libreoffice" ];
-	user.nvim = {
-          input_path = "${configHome}/noctalia/nvim-template.lua";
-          output_path = "${config.xdg.cacheHome}/nvim/noctalia.lua";
-          post_hook = "pkill -SIGUSR1 nvim";
-        };
-        user.pywalfox = {
-          input_path = "${./templates/pywalfox.json}";
-          output_path = "${config.xdg.cacheHome}/wal/colors.json";
-          post_action = "firefox-theme";
-        };
-        user.libreoffice = {
-          input_path = "${configHome}/noctalia/libreoffice/Theme_Colors.xcu";
-          output_path = "${config.xdg.stateHome}/noctalia/libreoffice-theme-staging/Theme_Colors.xcu";
-          post_hook = "PATH=${lib.makeBinPath [ pkgs.python3 pkgs.zip pkgs.procps ]}:$PATH bash ${configHome}/noctalia/libreoffice/apply.sh";
-        };
-      };
-    };
-  };
-  
-  
-  # -- Libreoffice -- 
-  xdg.configFile."noctalia/libreoffice" = {   # NEW
-    source = ./templates/libreoffice;
-    recursive = true;
-  };
-
-
-  # -- Noctalia color scheme --
-  xdg.configFile."noctalia/nvim-template.lua".text = ''
-  require('base16-colorscheme').setup {
-    base00 = '{{colors.surface.default.hex}}',
-    base01 = '{{colors.surface_container.default.hex}}',
-    base02 = '{{colors.surface_container_high.default.hex}}',
-    base03 = '{{colors.outline.default.hex}}',
-    base04 = '{{colors.on_surface_variant.default.hex}}',
-    base05 = '{{colors.on_surface.default.hex}}',
-    base06 = '{{colors.on_surface.default.hex}}',
-    base07 = '{{colors.on_background.default.hex}}',
-    base08 = '{{colors.terminal_normal_red.default.hex}}',
-    base09 = '{{colors.terminal_bright_yellow.default.hex}}',
-    base0A = '{{colors.terminal_normal_yellow.default.hex}}',
-    base0B = '{{colors.terminal_normal_green.default.hex}}',
-    base0C = '{{colors.terminal_normal_cyan.default.hex}}',
-    base0D = '{{colors.terminal_normal_blue.default.hex}}',
-    base0E = '{{colors.terminal_normal_magenta.default.hex}}',
-    base0F = '{{colors.terminal_bright_magenta.default.hex}}',
-  }
-'';
 
   xdg.configFile."qt5ct/qt5ct.conf".text = qtctConfig "qt5ct";
   xdg.configFile."qt6ct/qt6ct.conf".text = qtctConfig "qt6ct";
@@ -214,6 +149,8 @@ in
 	crashReportingEnabled = false;
       };
       devices.phone.id = identity.syncthing.phone;
+      devices.desktop.id = identity.syncthing.desktop;
+      devices.laptop.id = identity.syncthing.laptop;
       folders.notes = {
         path = "${config.home.homeDirectory}/documents/chronicon";
         devices = [ "phone" ];
@@ -221,6 +158,14 @@ in
           type = "staggered";
           params.maxAge = "2592000";
         };
+      };
+      folders.wallpapers = {
+        path = "${config.home.homeDirectory}/pictures/wallpapers";
+	devices = [ "desktop" "laptop" ];
+      };
+      folders.icons = {
+        path = "${config.home.homeDirectory}/pictures/icons";
+	devices = [ "desktop" "laptop" ];
       };
     };
   };

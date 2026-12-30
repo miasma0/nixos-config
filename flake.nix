@@ -14,6 +14,10 @@
     # Pinned in flake.lock. Provides pacakge, nixosModules, homeModules
     noctalia.url = "github:noctalia-dev/noctalia";
 
+    # Noctalia plugins and community templates
+    noctalia-plugins = { url = "github:noctalia-dev/official-plugins"; flake = false; };
+    noctalia-community = { url = "github:noctalia-dev/community-templates"; flake = false; };
+
     # File manager
     luciole.url = "github:noctalia-dev/luciole/cachix";
 

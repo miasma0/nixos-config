@@ -51,6 +51,7 @@
 
         [[shell.session.actions]]
         action = "logout"
+        enabled = false
 
         [[shell.session.actions]]
         action = "lock_and_suspend"
@@ -70,7 +71,7 @@
         timeout = 900
         action = "command"
         command = "systemctl suspend-then-hibernate"
-      '';    
+      '';  
     }
 
     # Second entry: Print Screen key
