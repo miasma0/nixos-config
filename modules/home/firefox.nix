@@ -5,6 +5,8 @@ let
   common = {
     "extensions.autoDisableScopes" = 0; # enable the extensions installed here
     "browser.bookmarks.addedImportButton" = true; # don't add the import button
+    "ui.systemUsesDarkTheme" = 1; # dark Firefox interface
+    "layout.css.prefers-color-scheme.content-override" = 0; # ask sites for dark
   };
 in
 {
