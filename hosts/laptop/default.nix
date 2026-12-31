@@ -55,7 +55,7 @@
       # -- PCIE link power and runtime power management --
       PCIE_ASPM_ON_AC = "performance";
       PCIE_ASPM_ON_BAT = "powersave";
-      PCIE_ASPM_ON_SAV = "powersupersave";
+      PCIE_ASPM_ON_SAV = "powersave";
       RUNTIME_PM_ON_AC = "on";
       RUNTIME_PM_ON_BAT = "auto";
 
