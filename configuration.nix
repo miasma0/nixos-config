@@ -4,6 +4,10 @@ let
   user = identity.username;
 in
 {
+  imports = [
+    ./modules/system/mullvad.nix
+  ];
+
 
   # -- Boot and encryption --
   boot.loader.systemd-boot.enable = true;
@@ -23,6 +27,7 @@ in
   networking.hostName = identity.hostname; 
   networking.networkmanager.enable = true;
 
+  /*
   # -- VPN (mullvad) --
   services = {
     resolved.enable = true;
@@ -51,8 +56,10 @@ in
       mullvad tunnel set ipv6 on
       mullvad dns set default --block-ads --block-trackers --block-malware --block-gambling
       mullvad relay set multihop on
+      mullvad lockdown-mode set on
     '';
   };
+  */
 
 
   # Bluetooth
