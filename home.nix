@@ -6,7 +6,7 @@
     ./modules/home/sway.nix
     ./modules/home/firefox.nix
     ./modules/home/notes.nix
-    ./modules/ublock.nix
+    ./modules/home/ublock.nix
     ./rebuild.nix
   ];
 

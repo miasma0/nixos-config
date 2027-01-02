@@ -19,7 +19,7 @@ in
       id = 0;
       isDefault = true;
       settings = common;
-      extensions.packages = [ addons.pywalfox addons.ublock-origin ];
+      extensions.packages = [ addons.pywalfox ];
     };
     profiles.school = {
       id = 1;
