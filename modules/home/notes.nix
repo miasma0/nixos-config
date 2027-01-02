@@ -24,28 +24,9 @@
     };
   };
 
-  services.syncthing = {
-    enable = true;
-    settings = {
-      options = {
-        localAnnounceEnabled = false;
-        natEnabled = false;
-        urAccepted = -1;
-        crashReportingEnabled = false;
-      };
-      devices.phone.id = identity.syncthing.phone;
-      folders.notes = {
-        path = "${config.home.homeDirectory}/documents/chronicon";
-        devices = [ "phone" ];
-        versioning = {
-          type = "staggered";
-          params.maxAge = "2592000";
-        };
-      };
-    };
-  };
 
   systemd.user.tmpfiles.rules = [
     "d %h/documents/chronicon/inbox 0700 - - -"
   ];
+
 }

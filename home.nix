@@ -7,6 +7,7 @@
     ./modules/home/firefox.nix
     ./modules/home/notes.nix
     ./modules/home/ublock.nix
+    ./modules/home/syncthing.nix
     ./modules/rebuild.nix
   ];
 
@@ -44,8 +45,10 @@
     config = "cd ~/.config/nix/ && ls";
     quick = "zk quick";
     reddit = "~/documents/.scripts/reddit-connect.sh";
-    status = "~/documents/.scripts/status.sh";
+    status = "mullvad status";
     new = "zk new ~/documents/chronicon/inbox";
+    scripts = "cd ~/documents/.scripts";
+    txt = "cd ~/documents/txt";
   };
 
   # -- Neovim --
