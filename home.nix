@@ -7,7 +7,7 @@
     ./modules/home/firefox.nix
     ./modules/home/notes.nix
     ./modules/home/ublock.nix
-    ./rebuild.nix
+    ./modules/rebuild.nix
   ];
 
   home.stateVersion = "26.11";
