@@ -8,6 +8,7 @@
     ./modules/home/notes.nix
     ./modules/home/ublock.nix
     ./modules/home/syncthing.nix
+    ./modules/home/music
     ./modules/rebuild.nix
   ];
 
@@ -48,7 +49,7 @@
     status = "mullvad status";
     new = "zk new ~/documents/chronicon/inbox";
     scripts = "cd ~/documents/.scripts";
-    txt = "cd ~/documents/txt";
+    tex = "cd ~/documents/txt";
   };
 
   # -- Neovim --

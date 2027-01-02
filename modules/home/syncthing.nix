@@ -47,6 +47,7 @@ in
         keepass = folder "documents/.keepass" { phone = true; };
         scripts = folder "documents/.scripts" { };              # computers only
 	txt = folder "documents/txt" { phone = true; };
+	music = folder "music/library" { phone = true; };
 
         # Template: any folder under home, e.g. "pictures/wallpapers"
         # name = folder "path/from/home" { phone = false; };
